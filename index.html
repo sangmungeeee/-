@@ -254,7 +254,7 @@ if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWor
 const DAYMETA=[{d:"1일차",date:"2/13 토"},{d:"2일차",date:"2/14 일"},{d:"3일차",date:"2/15 월"},{d:"4일차",date:"2/16 화"}];
 const KINDS=[["","일반"],["food","식사"],["move","이동"],["key","중요"]];
 const SCHEMA={
- events:{name:"일정",f:[["day","일차","day"],["time","시작 시간","time"],["end","끝나는 시간 (선택)","time"],["title","일정 (한국어)"],["zh","일본어 지점명"],["addr","주소","area"],["loc","숙소에서 얼마나 걸려?"],["memo","메모","area"],["links","블로그 링크 (한 줄에 하나씩)","area"],["kind","종류","kind"],["badge","뱃지 (예: 예약 예정)"]]},
+ events:{name:"일정",f:[["day","일차","day"],["time","시작 시간","time"],["end","끝나는 시간 (선택)","time"],["title","일정 (한국어)"],["zh","일본어 지점명"],["addr","주소","area"],["loc","숙소에서 얼마나 걸려?"],["memo","메모","area"],["links","링크 (한 줄에 하나씩)","area"],["kind","종류","kind"],["badge","뱃지 (예: 예약 예정)"]]},
  places:{name:"장소",f:[["cat","카테고리"],["ko","한국어 (별칭)"],["zh","일본어"],["addr","주소","area"],["loc","위치"]]},
  checks:{name:"체크리스트",f:[["top","큰 묶음 (선택, 예: 구매 리스트)"],["grp","그룹 (예: 기내)"],["name","항목"],["sub","세부 (선택)","area"]]},
  links:{name:"링크",f:[["title","제목"],["url","링크 주소"]]},
@@ -289,7 +289,7 @@ function renderPlan(){
   else{
     h+=`<div class="card"><div class="tl">${evs.length?evs.map(e=>`<div class="ev ${esc(e.kind)}"><div class="time">${esc(e.time)}${e.end?`<small>~${esc(e.end)}</small>`:""}</div>
       <div style="min-width:0"><div class="ttl">${esc(e.title)}${e.zh?`<span class="zhname" data-copy="${esc(e.zh)}" title="눌러서 복사">${esc(e.zh)}</span>`:""}${e.badge?`<span class="badge">${esc(e.badge)}</span>`:""}</div>
-      ${e.addr?`<div class="addr cpy" data-copy="${esc(e.addr)}" title="눌러서 복사">${esc(e.addr)}</div>`:""}${e.loc?`<div class="dist">📍 ${esc(e.loc)}</div>`:""}${e.memo?`<div class="memo ${hasZh(e.memo)?"zh":""}">${esc(e.memo)}</div>`:""}${linksOf(e).length?`<div class="elinks">${linksOf(e).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">🔗 블로그${linksOf(e).length>1?" "+(i+1):""}</a>`).join("")}</div>`:""}</div>
+      ${e.addr?`<div class="addr cpy" data-copy="${esc(e.addr)}" title="눌러서 복사">${esc(e.addr)}</div>`:""}${e.loc?`<div class="dist">📍 ${esc(e.loc)}</div>`:""}${e.memo?`<div class="memo ${hasZh(e.memo)?"zh":""}">${esc(e.memo)}</div>`:""}${linksOf(e).length?`<div class="elinks">${linksOf(e).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">🔗 링크${linksOf(e).length>1?" "+(i+1):""}</a>`).join("")}</div>`:""}</div>
       <div>${pen("events",e.id)}</div></div>`).join(""):`<div class="empty">아직 일정이 없어</div>`}</div></div>${addBtn("events","일정 추가")}`;
   }
   $("#p-plan").innerHTML=h;
