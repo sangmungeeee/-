@@ -1,8 +1,65 @@
 // 여행 데이터 (노션 기준). 고칠 땐 이 파일만 바꾸면 돼.
 // 노션에서 다시 맞출 때마다 TRIP_REV 숫자를 올림 (올리면 앱에서 고친 내용 대신 이 파일 내용이 적용됨)
-window.TRIP_REV = 1;
+window.TRIP_REV = 2;
 window.TRIP = {
- "events": {},
+ "events": {
+  "n0_000": {
+   "day": 0,
+   "time": "05:00",
+   "end": "",
+   "title": "기상",
+   "zh": "",
+   "addr": "",
+   "loc": "",
+   "memo": "",
+   "links": "",
+   "kind": "",
+   "badge": "",
+   "o": 0
+  },
+  "n0_001": {
+   "day": 0,
+   "time": "06:00",
+   "end": "",
+   "title": "출발",
+   "zh": "",
+   "addr": "",
+   "loc": "",
+   "memo": "마포 → 김포공항 약 30~40분",
+   "links": "",
+   "kind": "move",
+   "badge": "",
+   "o": 1
+  },
+  "n0_002": {
+   "day": 0,
+   "time": "06:40",
+   "end": "",
+   "title": "김포공항 도착",
+   "zh": "",
+   "addr": "",
+   "loc": "",
+   "memo": "국제선 · 출발 2시간 전 도착",
+   "links": "",
+   "kind": "",
+   "badge": "",
+   "o": 2
+  },
+  "n0_003": {
+   "day": 0,
+   "time": "08:40",
+   "end": "",
+   "title": "비행기 탑승 (08:40)",
+   "zh": "",
+   "addr": "",
+   "loc": "",
+   "memo": "김포 출발",
+   "links": "",
+   "kind": "key",
+   "badge": "",
+   "o": 3
+  }
+ },
  "days": {
   "d0": {
    "title": ""
