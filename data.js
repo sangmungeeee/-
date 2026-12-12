@@ -1,6 +1,6 @@
 // 여행 데이터 (노션 기준). 고칠 땐 이 파일만 바꾸면 돼.
 // 노션에서 다시 맞출 때마다 TRIP_REV 숫자를 올림 (올리면 앱에서 고친 내용 대신 이 파일 내용이 적용됨)
-window.TRIP_REV = 7;
+window.TRIP_REV = 8;
 window.TRIP = {
  "events": {
   "n0_000": {
@@ -434,6 +434,11 @@ window.TRIP = {
    "title": "일본 화장품 살말 갈리",
    "url": "https://x.com/coxlus/status/2131509464885072377",
    "o": 0
+  },
+  "l001": {
+   "title": "편의점 간식 리스트",
+   "url": "https://convini.youngmatsal.workers.dev/",
+   "o": 1
   }
  },
  "expenses": {
