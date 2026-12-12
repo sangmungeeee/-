@@ -285,6 +285,8 @@ function renderPlan(){
   const dt=(S.days.find(x=>x.id==="d"+day)||{}).title||"";
   const evs=S.events.filter(e=>+e.day===day).sort((a,b)=>(a.time||"").localeCompare(b.time||"")||byO(a,b));
   let h=`<div class="dayhead"><h2>${m.d}${dt?` · ${esc(dt)}`:""}</h2><span>${m.date}</span>${pen("days","d"+day)}</div>`;
+  const INFO=((window.TRIP||{}).info||{})[day];
+  if(INFO&&INFO.length) h=`<div class="info">${INFO.map(x=>`<div class="card"><span class="kind">${esc(x.k)}</span><b>${esc(x.b)}</b>${esc(x.t)}</div>`).join("")}</div>`+h;
   if(w) h+=w;
   else{
     h+=`<div class="card"><div class="tl">${evs.length?evs.map(e=>`<div class="ev ${esc(e.kind)}"><div class="time">${esc(e.time)}${e.end?`<small>~${esc(e.end)}</small>`:""}</div>
